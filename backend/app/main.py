@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+import os
+import platform
+from fastapi import FastAPI, Request, Response
+
+from app.core.config import settings
+from app.core.database import init_db
+from app.modules.audit.router import router as audit_router
+from app.modules.auth.router import router as auth_router
+from app.modules.settings.router import router as settings_router
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_db(settings.resolved_db_path())
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        docs_url=f"{settings.api_prefix}/docs" if settings.environment != "production" else None,
+        redoc_url=None,
+        lifespan=lifespan,
+    )
+
+    @app.middleware("http")
+    async def security_headers_middleware(request: Request, call_next) -> Response:
+        response: Response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.get(f"{settings.api_prefix}/health", tags=["system"])
+    async def health_check() -> dict[str, object]:
+        return {
+            "status": "ok",
+            "service": settings.app_name,
+            "version": settings.app_version,
+            "os": platform.system(),
+            "pid": os.getpid(),
+            "workers_configured": settings.workers,
+        }
+
+    app.include_router(auth_router, prefix=settings.api_prefix)
+    app.include_router(audit_router, prefix=settings.api_prefix)
+    app.include_router(settings_router, prefix=settings.api_prefix)
+
+    return app
+
+
+app = create_app()

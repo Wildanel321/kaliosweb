@@ -1,0 +1,6 @@
+[project]
+name = "kaliwebos-helper"
+version = "0.1.0"
+description = "Privileged allowlist Unix socket daemon for KaliWebOS"
+requires-python = ">=3.11"
+dependencies = []
