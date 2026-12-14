@@ -11,5 +11,5 @@
 - [x] Stage 8: Network Center (interfaces, routes, DNS, sockets, diagnostics)
 - [x] Stage 9: Package Manager (APT search, update, install, remove, streaming logs)
 - [x] Stage 10: Docker Labs (optional engine status, container/image operations)
-- [ ] Stage 11: Installer & Deployment (`install.sh`, `update.sh`, `uninstall.sh`, systemd, Caddy, swap)
-- [ ] Stage 12: Testing, Debugging, Optimization & Documentation
+- [x] Stage 11: Installer & Deployment (`install.sh`, `update.sh`, `uninstall.sh`, systemd, Caddy, swap)
+- [x] Stage 12: Testing, Debugging, Optimization & Documentation
