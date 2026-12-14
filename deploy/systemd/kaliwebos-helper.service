@@ -1,0 +1,22 @@
+[Unit]
+Description=KaliWebOS Privileged Allowlist Helper Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment=KALIWEBOS_HELPER_SOCKET=/run/kaliwebos/helper.sock
+Environment=KALIWEBOS_SERVICE_GROUP=kaliwebos
+Environment=PYTHONPATH=/opt/kaliwebos/helper
+RuntimeDirectory=kaliwebos
+RuntimeDirectoryMode=0750
+ExecStart=/opt/kaliwebos/venv/bin/python -m kaliwebos_helper.server
+Restart=on-failure
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=false
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

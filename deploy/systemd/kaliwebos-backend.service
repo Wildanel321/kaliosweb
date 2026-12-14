@@ -1,0 +1,23 @@
+[Unit]
+Description=KaliWebOS FastAPI Control Plane
+After=network.target kaliwebos-helper.service
+Requires=kaliwebos-helper.service
+
+[Service]
+Type=simple
+User=kaliwebos
+Group=kaliwebos
+WorkingDirectory=/opt/kaliwebos/backend
+EnvironmentFile=/etc/kaliwebos/kaliwebos.env
+Environment=PYTHONPATH=/opt/kaliwebos/backend
+ExecStart=/opt/kaliwebos/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers
+Restart=on-failure
+RestartSec=3
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/kaliwebos /run/kaliwebos /tmp
+
+[Install]
+WantedBy=multi-user.target

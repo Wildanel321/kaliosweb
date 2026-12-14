@@ -1,0 +1,26 @@
+# KaliWebOS Caddy Reverse Proxy
+# Replace :443 / tls internal with your FQDN for automatic Let's Encrypt ACME when exposed over a secure tunnel or trusted domain.
+# Bind to LAN / VPN interface and restrict firewall access; never expose port 8000 directly.
+
+__SITE_ADDRESS__ {
+	__TLS_DIRECTIVE__
+
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle {
+		root * /var/lib/kaliwebos/www
+		try_files {path} /index.html
+		file_server
+	}
+}
