@@ -17,6 +17,7 @@
 		{ href: '/files', label: 'File Manager', code: 'FS' },
 		{ href: '/processes', label: 'Process Manager', code: 'PID' },
 		{ href: '/services', label: 'Service Manager', code: 'SVC' },
+		{ href: '/network', label: 'Network Center', code: 'NET' },
 		{ href: '/audit', label: 'Activity Logs', code: 'LOG' },
 		{ href: '/settings', label: 'Settings', code: 'CFG' }
 	];
