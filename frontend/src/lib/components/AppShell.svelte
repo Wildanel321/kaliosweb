@@ -15,6 +15,8 @@
 		{ href: '/terminal', label: 'Terminal', code: 'PTY' },
 		{ href: '/tools', label: 'Tools Center', code: 'TLS' },
 		{ href: '/files', label: 'File Manager', code: 'FS' },
+		{ href: '/processes', label: 'Process Manager', code: 'PID' },
+		{ href: '/services', label: 'Service Manager', code: 'SVC' },
 		{ href: '/audit', label: 'Activity Logs', code: 'LOG' },
 		{ href: '/settings', label: 'Settings', code: 'CFG' }
 	];
