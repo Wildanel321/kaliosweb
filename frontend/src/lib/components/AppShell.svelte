@@ -18,6 +18,8 @@
 		{ href: '/processes', label: 'Process Manager', code: 'PID' },
 		{ href: '/services', label: 'Service Manager', code: 'SVC' },
 		{ href: '/network', label: 'Network Center', code: 'NET' },
+		{ href: '/packages', label: 'Package Manager', code: 'APT' },
+		{ href: '/docker', label: 'Docker Labs', code: 'DOC' },
 		{ href: '/audit', label: 'Activity Logs', code: 'LOG' },
 		{ href: '/settings', label: 'Settings', code: 'CFG' }
 	];

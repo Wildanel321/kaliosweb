@@ -8,8 +8,8 @@
 - [x] Stage 5: Tools Center (Kali tool detection, categories, APT install/remove)
 - [x] Stage 6: File Manager (safe roots, traversal guard, upload/download/rename/delete)
 - [ ] Stage 7: Process & Service Manager (`psutil` processes + `systemd` control)
-- [ ] Stage 8: Network Center (interfaces, routes, DNS, sockets, diagnostics)
-- [ ] Stage 9: Package Manager (APT search, update, install, remove, streaming logs)
+- [x] Stage 8: Network Center (interfaces, routes, DNS, sockets, diagnostics)
+- [x] Stage 9: Package Manager (APT search, update, install, remove, streaming logs)
 - [ ] Stage 10: Docker Labs (optional engine status, container/image operations)
 - [ ] Stage 11: Installer & Deployment (`install.sh`, `update.sh`, `uninstall.sh`, systemd, Caddy, swap)
 - [ ] Stage 12: Testing, Debugging, Optimization & Documentation

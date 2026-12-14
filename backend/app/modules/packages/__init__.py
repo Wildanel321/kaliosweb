@@ -1,0 +1,1 @@
+"""APT package manager module."""

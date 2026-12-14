@@ -9,9 +9,11 @@ from app.core.config import settings
 from app.core.database import init_db
 from app.modules.audit.router import router as audit_router
 from app.modules.auth.router import router as auth_router
+from app.modules.docker.router import router as docker_router
 from app.modules.files.router import router as files_router
 from app.modules.monitoring.router import router as monitoring_router
 from app.modules.network.router import router as network_router
+from app.modules.packages.router import router as packages_router
 from app.modules.processes.router import router as processes_router
 from app.modules.services.router import router as services_router
 from app.modules.settings.router import router as settings_router
@@ -69,6 +71,8 @@ def create_app() -> FastAPI:
     app.include_router(processes_router, prefix=settings.api_prefix)
     app.include_router(services_router, prefix=settings.api_prefix)
     app.include_router(network_router, prefix=settings.api_prefix)
+    app.include_router(packages_router, prefix=settings.api_prefix)
+    app.include_router(docker_router, prefix=settings.api_prefix)
 
     return app
 
