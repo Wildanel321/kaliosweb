@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.database import init_db
 from app.modules.audit.router import router as audit_router
 from app.modules.auth.router import router as auth_router
+from app.modules.monitoring.router import router as monitoring_router
 from app.modules.settings.router import router as settings_router
 
 
@@ -51,6 +52,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router, prefix=settings.api_prefix)
     app.include_router(audit_router, prefix=settings.api_prefix)
     app.include_router(settings_router, prefix=settings.api_prefix)
+    app.include_router(monitoring_router, prefix=settings.api_prefix)
 
     return app
 
